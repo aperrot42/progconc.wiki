@@ -17,7 +17,7 @@ A person :
  * given a list of positions, can decide which position it is best to move to
 
 A Terrain :
- * is an array which coordinates are position coordinates (1 coordinate pair -> one position).
+ * is a 2D array which indexes are position coordinates (1 index pair -> one position).
  * in a certain coordinate pair, there is : an obstacle, a person, or nothing.
  * x increases on the length of the Terrain
  * y increases on the height of the Terrain (direct math axis orientation)
