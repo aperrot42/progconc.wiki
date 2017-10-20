@@ -27,10 +27,28 @@ A Terrain :
 
 ## Move algorithm
 
-The move algorithm is implemented using an azimuth point :
+The move algorithm's principle is based on an azimuth point :
 Each user is Person is able to move in the 8 directions on free Positions :
  - If there is no free position around the Person, the person stays where it is (it chooses the Position it already occupies).
  - If there is at least one free position around the Person, the Person must choose the position that reduces most the distance to the azimuth point.
 The Person then moves to the chosen Position.
 
 ILLUSTRATIONS TO DO
+
+
+
+## Concurrency issues
+
+Before starting to code, based only on the description of the problem and provided directions for scenario 1 we see that :
+
+ - potentially several threads (Persons) will want to reach a common position (concurrent mutation of the same position).
+ - potential changes in the environment between the beginning of the move algorithm and the end (without any synchronisation a free spot can be occupied by the time the thread is done with the move selection).
+
+### Solution proposal
+
+ We can :
+ - make all access to the Terrain sequential.
+ - block the surrounding of a person (A) while it calculates it's next move. Any other person (B) immediately nearby willing to move in the same area will have to wait for A to release read & write access to the place before  blocking an overlapping area and start estimating it's next move.
+
+
+# Implementation
