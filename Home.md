@@ -62,4 +62,5 @@ Rust is a low level language that brings some object oriented features (traits, 
 Rust has a reputation of having a steep learning curve. This is true. It is mainly due to several unusual properties that are statically checked and which are supposed to make programs safe :
  - borrowing and variables owning,
  - lifetimes. 
+
 These feature replace usual manual memory management and should prevent dangling pointers & memory leaking.
