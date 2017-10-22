@@ -30,11 +30,12 @@ A Terrain :
 The move algorithm's principle is based on an azimuth point :
 Each user is Person is able to move in the 8 directions on free Positions :
  - If there is no free position around the Person, the person stays where it is (it chooses the Position it already occupies).
- - If there is at least one free position around the Person, the Person must choose the position that reduces most the distance to the azimuth point.
+ILLUSTRATION DONE
+ - If there is at least one free position around the Person, the Person must choose the available position that is closest to the azimuth point.
 The Person then moves to the chosen Position.
+ILLUSTRATION DONE
 
-ILLUSTRATIONS TO DO
-
+This algorithm encourages moves (even if staying at the same position means staying closer to the azimuth Point, if there is a free position, the Person will always try to move).
 
 
 ## Concurrency issues
