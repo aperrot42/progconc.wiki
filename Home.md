@@ -41,14 +41,17 @@ ILLUSTRATIONS TO DO
 
 Before starting to code, based only on the description of the problem and provided directions for scenario 1 we see that :
 
- - potentially several threads (Persons) will want to reach a common position (concurrent mutation of the same position).
- - potential changes in the environment between the beginning of the move algorithm and the end (without any synchronisation a free spot can be occupied by the time the thread is done with the move selection).
+
+ - potential changes in the environment between the beginning of the move algorithm and the end (without any synchronisation a free spot can be occupied by the time the thread is done with the move selection) may lead to suboptimal choices.
+ILLUSTRATION DONE
+ - another related issue (changes between reading the environment, deciding to move and actually moving) : potentially several threads (Persons) will want to reach a common position (concurrent mutation of the same position).
+ILLUSTRATION DONE
 
 ### Solution proposal
 
  We can :
- - make all access to the Terrain sequential.
- - block the surrounding of a person (A) while it calculates it's next move. Any other person (B) immediately nearby willing to move in the same area will have to wait for A to release read & write access to the place before  blocking an overlapping area and start estimating it's next move.
+ - 1: Block the whole terrain while a person calculates and does his next move.
+ - 2: block the surroundings of a person (A) while it calculates and does it's next move. Any other person (B) immediately nearby willing to move in the same area will have to wait for A to release read & write access to the place before  blocking an overlapping area and start estimating it's next move.
 
 
 # Implementation
