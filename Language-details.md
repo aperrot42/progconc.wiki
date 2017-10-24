@@ -169,9 +169,3 @@ for received in rx {
         received.doSomething();
     };
 ```
-
-
-
-Sources :
-Rust documentation
-Wikipedia (definitions).
