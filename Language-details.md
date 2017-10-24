@@ -3,13 +3,20 @@
 
 
 
-# Rust threads
+
+## Rust threads
+
+### Description
 
 Rust threads are directly system threads : there is a one to one mapping between a Rust Thread and a system Thread. Unlike Go or Java, there is natively no Green Thread.
 
-The syntax is quite straightforward, Rust uses anonymous functions to define Thread's behaviour. Threads may retain ownership of the variables captured by the anonymous function.
+The syntax is quite straightforward, Rust uses anonymous functions to define Thread's behaviour.
 
-Some code examples :
+
+Threads may retain ownership of the variables captured by the anonymous function. This is good to prevent unwanted data races. But it may be limiting for some use cases. In order to provide reference to a shared object, Rust forces us to use **read only** reference counted pointers ( [Arc](https://doc.rust-lang.org/std/sync/struct.Arc.html) ).
+
+
+### Code samples
 
  * Spawning a new Thread :
 ```rust
@@ -20,8 +27,13 @@ let thread_handle : JoinHandle<_> = thread::spawn(move || {
 });
 ```
 
- * Capturing local variables :  
-You may notice the use of the *move* keyword as a prefix of the anonymous function : this way, the anonymous function takes ownership of the variables used in its scope : `a` will be _captured_ by the thread, and destroyed when the thread ends.
+ * Wait for a thread to end :  
+```rust
+thread_handle.join();
+```
+
+ * Capturing (moving) local variables :  
+You may notice the use of the **move keyword** as a prefix of the anonymous function : this way, the anonymous function takes ownership of the variables used in its scope : `a` will be _captured_ by the thread, and destroyed when the thread ends.
 ```rust
 let a: Object = Object::New();
 
@@ -30,25 +42,96 @@ let thread_handle = thread::spawn(move || {
 });
 ```
 
- * Wait for a thread to end :  
+ * Sharing an object :  
+In this situation, we are sharing a reference to a in 2 different threads. The call to `clone()` increases the reference count of the pointer. When a reference goes out of scope, the reference count decreases but the object is still available until the reference count reaches 0 : at this point the object is destroyed.
 ```rust
-thread_handle.join();
+let a: Arc<Object> = Arc::New(Object::New());
+
+a2 = a.clone(); // increase reference count
+let thread_handle1 = thread::spawn(move || { // thread 1
+  a.read(); // a belongs to thread 1
+});
+
+let thread_handle2 = thread::spawn(move || { // thread 2
+  a2.read(); // a2 belongs to thread 2
+});
 ```
+
 
 # Rust Synchronisation mechanisms
 
 Rust provides basic synchronisation mechanisms. They are combined with the ownership system to prevent data races. Deadlocks can be created.
 
+In this section I use _object_ and _variable_ terms interchangeably to describe transmitted items.
+
+
+## [Mutex](https://doc.rust-lang.org/std/sync/struct.Mutex.html)
+
+### Description
+
+Mutex are part of the language's standard library. They are used in this project to implement critical sections.
+Mutex completely block a variable and can be unlocked only by one thread at a time. Other thread requesting to unlock the object must wait until it is released.
+
+Usually, we will want a mutex to be shared by several thread. Thus we usually encapsulate mutex in a reference counted pointer.
+
+The only available primitive is `lock()`, unlocking is implicitly managed by the lifetime of the result of the `lock()` operation.
+
+
+
+### Code samples
+
+
+ * Declare a new mutex and protect a variable :
+Note the Arc::new() which is the reference counting pointer. 
+```rust
+let protected_terrain = Arc::new(Mutex::new(terrain_obj));
+```
+
+ * Let a thread reference the mutex (and use it) :
+Notes :
+ - The usage of clone() to increase the reference count of the Arc that references the mutex.
+ - 
+```rust
+// first we create a new reference to the terrain (increasing the Arc reference count)
+let pterrain = protected_terrain.clone();
+
+let thread_handle : JoinHandle<_> = thread::spawn(move || {
+    // do uncritical stuff
+
+    { // beginning of critical section (we declare a scope to contain the mutex.lock()'s return lifetime)
+    let mut exclusive_terrain = pterrain.lock().unwrap();
+    
+    exclusive_terrain.mutate_and_or_do_critical_stuff();
+    
+    } // exclusive_terrain goes out of scope : end of critical section
+
+    // do uncritical stuff
+});
+```
+
+
+
+
+
+
+
+
+
 
 ## Channels
+
+### Description
 
 Rust provides multiple producer, single receiver channels for synchronization. Their usage is quite straightforward. They can transmit variables together with their ownership.
 
 A common use case is to provide the a thread with the emitting end of the channel while seeing the receiving end on the main thread. The main thread can then sequentially read transmitted variables.
 
+We use it in this project for safety monitoring purposes (each Person that successfully leaves the Terrain sends it's id through the channel).
+
+### Code samples
 
  * Declare a new channel :
-This is usually done in the main thread. At least prior to spawning a thread. 
+This is usually done in the main thread, prior to spawning a thread. 
 ```rust
 let (tx, rx) = mpsc::channel();
 ```
@@ -86,10 +169,6 @@ for received in rx {
         received.doSomething();
     };
 ```
-
-## Mutex
-
-
 
 
 
