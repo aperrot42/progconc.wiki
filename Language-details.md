@@ -4,7 +4,7 @@
 
 
 
-## Rust threads
+## [Rust Threads](https://doc.rust-lang.org/book/second-edition/ch16-01-threads.html)
 
 ### Description
 
