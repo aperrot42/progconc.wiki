@@ -113,8 +113,16 @@ let thread_handle : JoinHandle<_> = thread::spawn(move || {
 
 
 
+## [Barrier](https://doc.rust-lang.org/std/sync/struct.Barrier.html)
 
 
+### Description
+
+Rust Barrier are based on a synchronised counter. It is initialised to block `N` threads It blocks threads. It blocks threads calling its `wait()` function until it has counted that N thread called `wait()`, at which point the Barrier "opens up" unlocking all N Threads.
+
+### Code samples
+
+Frankly, the doc is very clear.
 
 
 
