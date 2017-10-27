@@ -33,8 +33,6 @@ This is equivalent to blocking for reading and writing the whole Terrain for eve
   
 This way, a person is sure that the free places it read on the terrain are still free when it is done with move computation, and that it can safely move to one these positions.
 
-ILLUSTRATION TO DO
-
 #### Solution A' : Try and repeat (not implemented)
 This solution is based on "let's hope other Persons do not at faster than I think" :
 The idea is to implement no synchronisation on reading actions and only have a critical section on move actions. If a move action fails, then the Person has to retry an other computation/move later.
