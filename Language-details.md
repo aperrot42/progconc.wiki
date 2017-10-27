@@ -82,7 +82,9 @@ The only available primitive is `lock()`, unlocking is implicitly managed by the
 
 
  * Declare a new mutex and protect a variable :
-Note the Arc::new() which is the reference counting pointer. 
+
+_Note the Arc::new() which is the reference counting pointer._
+
 ```rust
 let protected_terrain = Arc::new(Mutex::new(terrain_obj));
 ```
@@ -122,9 +124,28 @@ Rust Barrier are based on a synchronised counter. It is initialised to block `N`
 
 ### Code samples
 
-Frankly, the doc is very clear.
 
 
+ * Declare a new Barrier :  
+
+_Note : the constructor takes the number of threads to synchronize._
+
+```rust
+use std::sync::Barrier;
+
+let barrier = Barrier::new(10);
+```
+
+ * Use a Barrier :
+```rust
+for _ in 0..10 {
+    let c = barrier.clone();
+    handles.push(thread::spawn(move|| {
+        println!("before wait");
+        c.wait(); // <- that is the rendez vous of all thread : when they all rech this point the Barrier is released
+        println!("after wait");
+    }));
+```
 
 ## Channels
 
