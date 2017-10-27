@@ -17,3 +17,5 @@ We've decided to select a languages that focuses on concurrency & safety while k
 ## [[Language details]]
 
 This chapter is about the Rust language : why choosing this language, what are its multi-threading capabilities.
+
+## [[Concurrency]] and solutions proposals
