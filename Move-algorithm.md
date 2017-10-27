@@ -11,10 +11,10 @@ We could consider that the move of Persons are determined by an Algorithm and se
 The move algorithm's principle is based on an azimuth point :
 Each user is Person is able to move in the 8 directions on free Positions :
  - If there is no free position around the Person, the person stays where it is (it chooses the Position it already occupies).
-ILLUSTRATION DONE
+
  - If there is at least one free position around the Person, the Person must choose the available position that is closest to the azimuth point.
 The Person then moves to the chosen Position.
-ILLUSTRATION DONE
+![move algo illustration](https://github.com/antonin07130/progconc/blob/master/wiki/move_algo_illustr.png)
 
 This algorithm encourages moves (even if staying at the same position means staying closer to the azimuth Point, if there is a free position, the Person will always try to move).
 
