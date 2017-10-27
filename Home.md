@@ -4,8 +4,7 @@ Original subject
 
 ## [[Modeling]]
 
-TODO : 
-link to page.
+This section explains how we went from the description of the problem to some code artifacts (objects and functions). The functions tat result from this analysis are contained within a `model` module.
 
 ## Move algorithm
 
