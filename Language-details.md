@@ -1,8 +1,20 @@
 # Rust
 
+Rust is a low level language that focuses on memory safety. It has a surprising compiler, implementing principle form Research languages, making programming Rust different from programming other usual (C, C++, Java, C#) imperative languages.
 
+## Language features and selection
 
+Some interesting features for this project (from [Rust website](https://www.rust-lang.org/en-US/) ) :
+  - threads without data races 
+  - guaranteed memory safety
+  - efficient C bindings (for Posix measurements)
 
+Some interesting features for me :
+  - learn new techniques to force
+  - really ? compile time detection of data races and thread safety issues ? I have to check it for myself !
+  - really ? a fast low level language that prevents invalid references and memory leaks at compile time ? I have to check it for myself !
+
+Moreover, learning a new language is always enriching !
 
 ## [Rust Threads](https://doc.rust-lang.org/book/second-edition/ch16-01-threads.html)
 
