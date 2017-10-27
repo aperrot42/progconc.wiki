@@ -147,7 +147,7 @@ for _ in 0..10 {
     }));
 ```
 
-## Channels
+## [Channel](https://doc.rust-lang.org/std/sync/mpsc/fn.channel.html)s
 
 ### Description
 
@@ -155,7 +155,7 @@ Rust provides multiple producer, single receiver channels for synchronization. T
 
 A common use case is to provide the a thread with the emitting end of the channel while seeing the receiving end on the main thread. The main thread can then sequentially read transmitted variables.
 
-We use it in this project for safety monitoring purposes (each Person that successfully leaves the Terrain sends it's id through the channel).
+We only use it in this project for debugging and safety monitoring.
 
 ### Code samples
 
