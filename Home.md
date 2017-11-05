@@ -19,3 +19,9 @@ We've decided to select a languages that focuses on concurrency & safety while k
 This chapter is about the Rust language : why choosing this language, what are its multi-threading capabilities.
 
 ## [[Concurrency]] and solutions proposals
+
+This chapter explains the algorithms used in this project to answer directives, it also analyses the potential concurrency problems we may face.
+
+## [[Simulation]] and results
+
+This is a sort analysis of the results we got by compiling the program and by running a sequential and parallel version of our algorithm, comparing performances.
