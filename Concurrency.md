@@ -16,7 +16,7 @@ Before starting to code, based only on the description of the problem and provid
 
 ![suboptimal choices illustration](https://github.com/antonin07130/progconc/blob/master/wiki/suboptimal_choices_illustr.png)
 
- -  (changes in the environem)
+ -  (changes in the environment)
 
  - The same situation (changes between reading the environment, deciding to move and actually moving) can lead to thread trying to move persons to the same position (concurrent mutation).  
 
