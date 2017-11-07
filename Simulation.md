@@ -1,0 +1,38 @@
+# Performance analysis
+
+## Parallel implementation v0 (t0) : One person per thread
+
+### Execution time, and time spent on system calls vs on user code.
+
+![graph image ](https://github.com/antonin07130/progconc/blob/master/wiki/measures/chart_time_t0.png)
+[Link to graph](https://docs.google.com/spreadsheets/d/e/2PACX-1vRrsgKTqm2TVHPkb1B9LT4PYajyUMFQAq8DdBEjp0GO9eMfxrdL7cZ95N1kbyyIM1Yrf-NAjfI6YnAU/pubchart?oid=1768334128&format=interactive)
+
+We note that :
+ - The program spends uses very quickly a lot of system time. This is certainly due to many context switch between threads : operations carried out but all those threads are very short (move algorithm is simple), it makes this algorithm very inefficient.
+ - We can see the multithreading effect : the sum of system and user time is higher than the overall execution time because my computer has several cores and execute some computation in parallel.
+
+### Memory consumption.
+
+![graph image](https://github.com/antonin07130/progconc/blob/master/wiki/measures/chart_mem_t0.png)
+[Link to graph](https://docs.google.com/spreadsheets/d/e/2PACX-1vRrsgKTqm2TVHPkb1B9LT4PYajyUMFQAq8DdBEjp0GO9eMfxrdL7cZ95N1kbyyIM1Yrf-NAjfI6YnAU/pubchart?oid=1839188762&format=interactive)
+
+We note that memory consumption follows the amount of Persons in the terrain : more persons => more threads => more memory.
+
+
+## Sequential implementation (t2)
+
+### Execution time, and time spent on system calls vs on user code :
+
+![Graph exec time t2](https://github.com/antonin07130/progconc/blob/master/wiki/measures/chart_time_t2.png)
+[Link to graph](https://docs.google.com/spreadsheets/d/e/2PACX-1vRrsgKTqm2TVHPkb1B9LT4PYajyUMFQAq8DdBEjp0GO9eMfxrdL7cZ95N1kbyyIM1Yrf-NAjfI6YnAU/pubchart?oid=1673505865&format=interactive)
+
+We note that :
+ - Execution time is very short, and almost no time is waisted on system calls.
+ - Execution time is equal to system time and user time, which make sense : this is not a parallel algorithm.
+
+### Memory consumption
+
+![Graph mem t2](https://github.com/antonin07130/progconc/blob/master/wiki/measures/chart_mem_t2.png)
+[Link to graph](https://docs.google.com/spreadsheets/d/e/2PACX-1vRrsgKTqm2TVHPkb1B9LT4PYajyUMFQAq8DdBEjp0GO9eMfxrdL7cZ95N1kbyyIM1Yrf-NAjfI6YnAU/pubchart?oid=407037163&format=interactive)
+
+Memory consomption is quite peculiar : it is not increasing continuously like on the threaded version. This may be because Person objects are very lightweight and once allocations for terrain are done, there is no much more memory allocated depending on the number of Person in the terrain.
