@@ -36,3 +36,10 @@ We note that :
 [Link to graph](https://docs.google.com/spreadsheets/d/e/2PACX-1vRrsgKTqm2TVHPkb1B9LT4PYajyUMFQAq8DdBEjp0GO9eMfxrdL7cZ95N1kbyyIM1Yrf-NAjfI6YnAU/pubchart?oid=407037163&format=interactive)
 
 Memory consomption is quite peculiar : it is not increasing continuously like on the threaded version. This may be because Person objects are very lightweight and once allocations for terrain are done, there is no much more memory allocated depending on the number of Person in the terrain.
+
+## Conclusion
+
+We see that our parallel algorithm does not perform well compared to the mono-threaded version. It uses quite a lot of memory(*6 compared to the mono threaded version) and spends quite a lot of time in system calls (meaning that there are a lot of context swaps).
+
+Also as one movement from one person blocks the whole Terrain, the gain in terms of performance is not important : the blue curve would be much more under the sum of system and user time if the parallelism was strong.
+
