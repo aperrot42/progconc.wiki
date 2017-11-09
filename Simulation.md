@@ -8,7 +8,7 @@
 [Link to graph](https://docs.google.com/spreadsheets/d/e/2PACX-1vRrsgKTqm2TVHPkb1B9LT4PYajyUMFQAq8DdBEjp0GO9eMfxrdL7cZ95N1kbyyIM1Yrf-NAjfI6YnAU/pubchart?oid=1768334128&format=interactive)
 
 We note that :
- - The program spends uses very quickly a lot of system time. This is certainly due to many context switch between threads : operations carried out but all those threads are very short (move algorithm is simple), it makes this algorithm very inefficient.
+ - The program spends a lot of system time. This is certainly due to many context switch between threads : operations carried out in all those threads are very short (move algorithm is simple), it makes this algorithm very inefficient.
  - We can see the multithreading effect : the sum of system and user time is higher than the overall execution time because my computer has several cores and execute some computation in parallel.
 
 ### Memory consumption.
