@@ -11,7 +11,7 @@ Data race, for Rust is defined as such :
 
 Safe Rust coding prevents these situations from arising : the ownership system only transmit ownership of objects to different threads : there are never 2 threads owning the same variable with write access.
 
-**BUT** it does not prevent Deadlocks related to concurrent access to shared resources or bad synchronisation, it just prevents _undefined behaviour_ linked do memory corruption.
+**BUT** it does not prevent Deadlocks related to concurrent access to shared resources or bad synchronisation, it just prevents _undefined behaviour_ linked to memory corruption.
 
 As the Advanced programming guide on Rust states : 
 ```
