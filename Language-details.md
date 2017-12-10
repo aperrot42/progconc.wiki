@@ -10,7 +10,7 @@ Some interesting features for this project (from [Rust website](https://www.rust
   - efficient C bindings (for Posix measurements)
 
 Some interesting features for me :
-  - learn new techniques to force
+  - learn new techniques (ownership programming).
   - really ? compile time detection of data races and thread safety issues ? I have to check it for myself !
   - really ? a fast low level language that prevents invalid references and memory leaks at compile time ? I have to check it for myself !
 
