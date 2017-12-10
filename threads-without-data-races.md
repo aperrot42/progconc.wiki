@@ -1,6 +1,6 @@
 # Threads with no datarace : did Rust really solve the problem.
 
-Going deeper in rust documentation shows that this argument is valid on a restrictive definition of data-race.
+[Going deeper in rust documentation](https://doc.rust-lang.org/beta/nomicon/races.html#data-races-and-race-conditions) shows that this argument is valid on a restrictive definition of data-race.
 
 ## Which type of race condition does Rust prevent :
 
