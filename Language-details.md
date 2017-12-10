@@ -5,7 +5,7 @@ Rust is a low level language that focuses on memory safety. It has a surprising 
 ## Language features and selection
 
 Some interesting features for this project (from [Rust website](https://www.rust-lang.org/en-US/) ) :
-  - threads without data races 
+  - [[threads without data races]]
   - guaranteed memory safety
   - efficient C bindings (for Posix measurements)
 
