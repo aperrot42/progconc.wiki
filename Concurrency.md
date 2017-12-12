@@ -45,3 +45,28 @@ Block the surroundings of a person (A) while it calculates and does it's next mo
 The important thing here is that it is only the surroundings of A which are blocked. Another person, far away can do its move simultaneously.
   
 This solution is quite complex to implement with Rust as it is designed to prevent this type of manipulation. We could think of a `Terrain` made only of Mutex locks : it would mean an extremely high overhead.
+
+
+## Scenario 2
+
+This other scenario takes a different approach : we multithread the terrain instead of multithreading persons. The terrain is divided in 4 parts in our sample program and each part manages a fourth of the terrain.
+
+  
+
+ADD ILLUSTRATION SPLIT TERRAIN
+
+
+### Issues to resolve
+
+Threads synchronisation : We directly see the that we will have synchronisation problems on the borders of the managed area :
+When a person is close to split terrain border :
+ - How can a person from Split terrain1 know what is on split terrain2 to plan it's move ?
+ - What happens if the spot on Split terrain2 is occupied after the person on split terrain1 decided to move there ?
+
+
+
+### Solutions proposal
+
+
+
+It is _not_ possible in RUST to split an array and let several threads deal with it.
