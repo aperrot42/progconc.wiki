@@ -68,5 +68,11 @@ When a person is close to split terrain border :
 ### Solutions proposal
 
 
+#### Solution A: The border moves manager
+
+This Solutions consists in a manager dedicated to handle the problems mentioned in "Issues to resolve". Every time a Person from a split terrain asks for a poisition or a move outside of the portion of terrain managed by the split terrain, the manager handles the negotiation. Handling a negotiation consists in : providing read access to desired points for the person's move algorithm. Once a move decision was taken, if the decision implies changing split terrain, manage the Person transfert.
+This is not a good looking solutions in terms of parallelisation : we guess that the border manager will quickly become a bottleneck. _But_ this solution fits Rusts's principles. Even tough runtime readers writer synchronisation is possible with Rust, it is [strongly discouraged for situations like ours](https://doc.rust-lang.org/std/cell/index.html#when-to-choose-interior-mutability).
+
+
 
 It is _not_ possible in RUST to split an array and let several threads deal with it.
